@@ -1,0 +1,169 @@
+## ᴡᴇᴇᴋ 3 | ᴅᴀʏ 1 — ᴄᴏɴᴅɪᴛɪᴏɴᴀʟ ꜱᴛᴀᴛᴇᴍᴇɴᴛꜱ & ʙᴏᴏʟᴇᴀɴ ʟᴏɢɪᴄ
+Conditional statements are the decision-making system of a software application
+They allow a program to evaluate conditions and execute different actions depending on whether those conditions are `True` or `False`
+Without conditional logic, applications cannot properly validate users, determine eligibility, authorize payments, route requests, or automate business workflows
+
+ ### 𝑹𝒆𝒂𝒍-𝒘𝒐𝒓𝒍𝒅 𝒔𝒐𝒇𝒕𝒘𝒂𝒓𝒆 𝒆𝒙𝒂𝒎𝒑𝒍𝒆𝒔
+ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴ / ꜱʏꜱᴛᴇᴍ | Decision made by the software 
+ ɪɴꜱᴛᴀɢʀᴀᴍ ʟᴏɢɪɴ | Is the entered password valid? 
+ ꜱᴡɪɢɢʏ ᴅᴇʟɪᴠᴇʀʏ | Is the restaurant accepting orders and is delivery available? 
+ ɴᴇᴛꜰʟɪx ʀᴇᴄᴏᴍᴍᴇɴᴅᴀᴛɪᴏɴꜱ | Does the content match the user's preferences? 
+ ɪɴᴛᴇʀɴꜱʜɪᴘ ᴘᴏʀᴛᴀʟ | Does the candidate meet the eligibility criteria? 
+ ᴘᴀʏᴍᴇɴᴛ ɢᴀᴛᴇᴡᴀʏ | Is the payment verified before confirming the order? 
+ ᴀɪ ᴀꜱꜱɪꜱᴛᴀɴᴛ | Does the request satisfy the system's rules and restrictions?  
+
+###1. 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+The `if` statement executes a block of code only when its condition evaluates to `True`
+If the condition is `False`, Python skips that block
+
+### Syntax
+if condition:
+    statement
+
+### Corporate Example: Internship Age Verification
+age = 20
+if age >= 18:
+    print("Eligible to Apply")
+    ## 2. 𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+`if-else` handles two possible outcomes
+
+- `if` executes when the condition is `True`
+- `else` executes when the condition is `False`
+
+### Syntax
+if condition:
+    # Executes when True
+else:
+    # Executes when False
+
+### Corporate Example: Candidate Eligibility
+cgpa = 6.5
+if cgpa >= 7.0:
+    print("Candidate Eligible")
+else:
+    print("Candidate Not Eligible")
+
+    ## 3. 𝐈𝐅-𝐄𝐋𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+Real applications often require more than two possible outcomes
+`if-elif-else` allows Python to evaluate multiple conditions from top to bottom
+
+**𝐆𝐨𝐥𝐝𝐞𝐧 𝐑𝐮𝐥𝐞:** Python executes the first matching condition and skips the remaining `elif` and `else` blocks
+
+### 𝐒𝐲𝐧𝐭𝐚𝐱
+if condition_1:
+    statement_1
+
+elif condition_2:
+    statement_2
+
+elif condition_3:
+    statement_3
+
+else:
+    default_statement
+    ############. 𝐋𝐨𝐠𝐢𝐜𝐚𝐥 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬 — AND, OR, NOT
+Logical operators combine or reverse Boolean conditions
+
+### A. AND
+**𝐂𝐨𝐧𝐜𝐞𝐩𝐭:** Every condition must be `True` for the complete expression to be `True`.
+ A        B    A and B 
+ True | True | True |
+ True | False | False |
+False | True | False |
+False | False | False |
+
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: 𝐄𝐱𝐚𝐦𝐢𝐧𝐚𝐭𝐢𝐨𝐧 𝐞𝐥𝐢𝐠𝐢𝐛𝐢𝐥𝐢𝐭𝐲
+cgpa = 7.8
+attendance = 82
+backlogs = 0
+hall_ticket = True
+
+if cgpa >= 7.0 and attendance >= 75 and backlogs == 0 and hall_ticket:
+    print("Eligible for Examination")
+else:
+    print("Eligibility Criteria Not Met")
+    
+### 𝐁. 𝐎𝐑- At least one condition must be `True`
+
+ 𝐀      𝐁     𝐀 𝐨𝐫 𝐁 
+ True | True | True 
+ True | False | True 
+ False | True | True 
+ False | False | False 
+
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: Candidate profile screening
+projects = 5
+internships = 1
+
+if projects >= 5 or internships >= 3:
+    print("Meets Initial Profile Criteria")
+else:
+    print("Build More Practical Experience")
+
+### 𝐂. 𝐍𝐎𝐓 - `not` reverses a Boolean value.
+is_blocked = False
+if not is_blocked:
+    print("Account Access Allowed")
+else:
+    print("Account Blocked")
+```
+
+## 4. 𝐓𝐞𝐫𝐧𝐚𝐫𝐲 𝐂𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐄𝐱𝐩𝐫𝐞𝐬𝐬𝐢𝐨𝐧 - 𝐀 𝐭𝐞𝐫𝐧𝐚𝐫𝐲 𝐞𝐱𝐩𝐫𝐞𝐬𝐬𝐢𝐨𝐧 𝐚𝐬𝐬𝐢𝐠𝐧𝐬 𝐨𝐧𝐞 𝐨𝐟 𝐭𝐰𝐨 𝐯𝐚𝐥𝐮𝐞𝐬 𝐛𝐚𝐬𝐞𝐝 𝐨𝐧 𝐚 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧 𝐢𝐧 𝐚 𝐬𝐢𝐧𝐠𝐥𝐞 𝐥𝐢𝐧𝐞.
+
+### Syntax
+result = value_if_true if condition else value_if_false
+
+### Corporate Example: Application Status
+cgpa = 7.8
+status = "Shortlisted" if cgpa >= 7.0 else "Not Shortlisted"
+print(status)
+
+### More Examples
+backlogs = 0
+result = "Clean Record" if backlogs == 0 else "Backlogs Present"
+print(result)
+## 𝟏𝟏. 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭𝐬 - 𝐀 𝐧𝐞𝐬𝐭𝐞𝐝 `𝐢𝐟` 𝐢𝐬 𝐚 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭 𝐢𝐧𝐬𝐢𝐝𝐞 𝐚𝐧𝐨𝐭𝐡𝐞𝐫 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+Use it when a later decision should only be checked after an earlier condition succeeds.
+
+### 𝐒𝐲𝐧𝐭𝐚𝐱
+if outer_condition:
+    if inner_condition:
+        statement
+    else:
+        statement
+else:
+    statement
+
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐌𝐮𝐥𝐭𝐢-𝐒𝐭𝐚𝐠𝐞 𝐈𝐧𝐭𝐞𝐫𝐧𝐬𝐡𝐢𝐩 𝐒𝐜𝐫𝐞𝐞𝐧𝐢𝐧𝐠
+cgpa = 7.8
+backlogs = 0
+skills = {"Python", "SQL"}
+required_skills = {"Python", "SQL"}
+
+if cgpa >= 7.0:
+    print("Stage 1 Passed: CGPA Verified")
+    if backlogs == 0:
+        print("Stage 2 Passed: Backlogs Verified")
+
+        if required_skills.issubset(skills):
+            print("Stage 3 Passed: Skills Verified")
+            print("Eligible for Internship")
+        else:
+            print("Rejected: Required Skills Missing")
+    else:
+        print("Rejected: Active Backlogs Present")
+else:
+    print("Rejected: CGPA Requirement Not Met")
+
+### 𝐖𝐡𝐞𝐧 𝐒𝐡𝐨𝐮𝐥𝐝 𝐘𝐨𝐮 𝐔𝐬𝐞 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅?
+Use nested conditions when:
+- The next decision depends on the previous decision.
+- Each failed stage needs a different message.
+- You need to avoid performing later checks before earlier requirements pass.
+
+### 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐯𝐬 𝐀𝐍𝐃
+For simple eligibility checks, prefer:
+if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
+    print("Eligible")
+
+
