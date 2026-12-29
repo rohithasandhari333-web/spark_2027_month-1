@@ -1,1 +1,55 @@
+################### ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟙 — 𝕃𝕒𝕣𝕘𝕖𝕤𝕥 𝕠𝕗 𝕋𝕙𝕣𝕖𝕖 ℕ𝕦𝕞𝕓𝕖𝕣𝕤
+Accept three numbers and identify the largest
+𝑅𝑒𝑞𝑢𝑖𝑟𝑒𝑚𝑒𝑛𝑡𝑠:
+- Handle all three possible largest values.
+- Handle two equal numbers.
+- Handle all three numbers being equal.
+## solution
+A = int(input("enter your first num"))
+B = int(input("enter your sec num"))
+c = int(input("enter your third num"))
+if A == B == C
+   print ("all three numbers being equal")
+################ ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟚 — 𝕃𝕖𝕒𝕡 𝕐𝕖𝕒𝕣 ℂ𝕙𝕖𝕔𝕜𝕖𝕣
+Accept a year and determine whether it is a leap year
+Rules:
+- A year divisible by 400 is a leap year.
+- A year divisible by 100 but not 400 is not a leap year.
+- Otherwise, a year divisible by 4 is a leap year.
 
+𝐓𝐞𝐬𝐭: `2024`, `1900`, `2000`, `2025`
+## solution
+
+### Problem 3 — Triangle Validity Checker
+Accept three side lengths
+A triangle is valid only if:
+- All three sides are positive
+- The sum of any two sides must be greater than the third side
+## solution
+
+
+
+
+###################### 𝐏𝐫𝐨𝐛𝐥𝐞𝐦 𝟒 — 𝐆𝐫𝐚𝐝𝐞 𝐂𝐚𝐥𝐜𝐮𝐥𝐚𝐭𝐨𝐫
+Accept marks and calculate a grade
+Use the following rules:
+ Marks | Grade 
+ 90–100 | A 
+ 75–89 | B 
+ 50–74 | C 
+ 0–49 | F
+## solution
+
+
+
+
+
+################### ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟝 — ℂ𝕙𝕠𝕠𝕤𝕖 𝕐𝕠𝕦𝕣 𝕆𝕨𝕟 𝔸𝕕𝕧𝕖𝕟𝕥𝕦𝕣𝕖
+Build a text-based decision game
+𝑹𝒆𝒒𝒖𝒊𝒓𝒆𝒎𝒆𝒏𝒕𝒔:
+- At least 3 decision points
+- At least 4 possible endings
+- Use `if`, `elif`, `else`, and nested conditions
+- Make the user's choices affect the final outcome
+- Test different paths
+## solution
