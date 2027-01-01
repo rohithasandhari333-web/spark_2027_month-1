@@ -1,0 +1,292 @@
+ℝ𝔸ℕ𝔾𝔼()
+`range()` generates a sequence of integers/values commonly used with `for` loops with end-1 as endpoint
+
+It supports three forms.
+## A. range(stop)
+for i in range(5):
+    print(i) # The sequence starts at `0` and stops before `5` - 5-1=4
+
+Output:
+0
+1
+2
+3
+4
+
+## B. range(start, stop)
+for i in range(1, 6):
+    print(i)
+
+Output:
+1
+2
+3
+4
+5
+
+## C. range(start, stop, step)
+for i in range(2, 11, 2):
+    print(i) # The third argument controls the increment
+
+Output:
+2
+4
+6
+8
+10
+
+for i in range(2, 11, -2):
+    print(i) # The third argument controls the Decrement
+### Reverse Iteration
+for i in range(10, 0, -1):
+    print(i)
+
+Output:
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+
+### CRITICAL CONCEPT — Stop Value Is Exclusive
+range(1, 5) # Produces: 1, 2, 3, 4
+
+It does not include `5`
+This is one of the most common causes of off-by-one errors
+
+### Quick Practice
+Predict the output before running:
+for i in range(3, 15, 3):
+    print(i)
+
+for i in range(10, 0, -2):
+    print(i)
+
+# 05. WHILE LOOP
+A `while` loop repeatedly executes a block of code as long as its condition remains `True`
+-> Use it when the number of repetitions is not known in advance or depends on a changing condition
+
+### Syntax
+while condition:
+    statements
+
+### Example — Print Numbers from 1 to 5
+number = 1
+while number <= 5:
+    print(number)
+    number += 1
+
+Output:
+1
+2
+3
+4
+5
+
+### ᴇxᴇᴄᴜᴛɪᴏɴ ᴛʀᴀᴄᴇ
+ Iteration | number before print  Condition            Action 
+ 1         | 1                   | `1 <= 5` → True| Print 1, increment 
+ 2         | 2                   | `2 <= 5` → True | Print 2, increment 
+ 3         | 3                   | `3 <= 5` → True | Print 3, increment  
+ 4         | 4                   | `4 <= 5` → True | Print 4, increment 
+ 5         | 5                   | `5 <= 5` → True | Print 5, increment 
+ 6         | 6                    `6 <= 5` → False | Stop 
+
+╰┈➤ ### SPARK Example — OTP Verification Attempts
+correct_otp = "4821"
+attempts = 0
+max_attempts = 3
+
+while attempts < max_attempts:
+    entered_otp = input("Enter OTP: ")
+    if entered_otp == correct_otp:
+        print("OTP Verified")
+        break
+    attempts += 1
+    print("Incorrect OTP")
+
+else:
+    print("Maximum attempts reached")
+# This is a simplified demonstration of an attempt-limited verification flow. Production authentication requires additional security controls, expiration, rate limiting and secure OTP handling.
+
+### Important points with WHILE  
+A `while` loop must have a clear path toward termination/ending-point
+
+# Incorrect:
+number = 1
+while number <= 5:
+    print(number)
+# The value never changes, the condition remains True forever becomes infinite loop
+
+Correct:
+number = 1
+while number <= 5:
+    print(number)
+    number += 1
+
+╰┈➤ **Mentor warning:** An infinite loop is not an advanced feature when it is accidental. It is a logic defect.
+
+─━─━ # 06. FOR LOOP VS WHILE LOOP ─━─━
+ Comparison | For Loop | While Loop 
+ Main use | Iterate over an iterable | Repeat while a condition is True 
+ Repetition | Often known sequence | Often condition-driven 
+ Counter | Usually handled automatically by iteration | Must be updated when required 
+ Common use | Processing records | Retry systems and menus 
+ Main risk | Incorrect range boundaries | Infinite loops 
+
+### Choose the Appropriate Loop
+ Requirement | Recommended loop 
+ Print numbers from 1 to 100 | `for` 
+ Process all customers in a list | `for` 
+ Display a menu until Exit | `while` 
+ Ask for a correct password with limited attempts | `while` 
+ Generate a star pattern | Nested `for` 
+ Read input until the user types `done` | `while` 
+
+# 07. SENTINEL- CONTROLLED LOOPS
+A sentinel value is a special input that tells a loop when to stop
+
+For example, a user can continue entering numbers until they type `done`.
+### SPARK Example — Simple Expense Collection
+total = 0
+entry = input("Enter expense amount or type done: ")
+while entry.lower() != "done":
+    try:
+        amount = float(entry)
+        if amount < 0:
+            print("Expense cannot be negative")
+        else:
+            total += amount
+    except ValueError:
+        print("Enter a valid number or done")
+    entry = input("Enter next expense or type done: ")
+print(f"Total Expenses: ₹{total}")
+
+### Execution Flow
+User enters expense
+        |
+        v
+Is input "done"?
+    /       \
+  YES        NO
+   |          |
+   |      Validate input
+   |          |
+   |      Add expense
+   |          |
+   |      Ask again
+   |          |
+   +----------+
+        |
+        v
+Display total
+
+**Business application:** Expense collection, survey responses, command-line tools and data-entry systems.
+
+# 08. LOOP CONTROL STATEMENTS
+Python provides control statements that change the normal execution flow of a loop.
+
+The three important concepts in this lesson are:
+- `break` | It terminates loop
+- `continue` | It skips the current iteration
+- `pass`     | Placeholder 
+- `else` with loops
+
+## A. BREAK
+`break` immediately terminates the nearest enclosing loop
+Ex: for number in range(1, 10):
+       if number == 5: # The loop stops when the value becomes `5`
+           break
+       print(number)
+
+Output:
+1
+2
+3
+4
+
+### SPARK Example — Stop Searching After Finding an Order
+orders = ["ORD101", "ORD102", "ORD103", "ORD104"]
+target_order = "ORD103"
+for order in orders:
+    if order == target_order:
+        print("Order Found")
+        break
+
+Once the required order is found, further searching is unnecessary in this simple example.
+
+## B. CONTINUE
+continue` skips the remaining statements in the current iteration and moves to the next iteration
+# EXAMPLE
+for number in range(1, 6):
+    if number == 3:
+        continue
+    print(number)
+
+Output:
+1
+2
+4
+5
+
+### SPARK Example — Skip Invalid Records
+customer_ids = ["C101", "", "C103", "", "C105"]
+for customer_id in customer_ids:
+    if customer_id == "":
+        continue
+    print(f"Processing {customer_id}")
+# This is a simplified illustration of skipping records that fail a basic validation check.
+
+## PASS - Placeholder
+for i in range(4,10):
+      pass # Nothing prints just to qualify loop without ERROR
+      
+## C. LOOP ELSE - A loop can contain an `else` block
+The loop's `else` executes when the loop finishes normally without being terminated by `break`.
+
+This works with both `for` and `while`
+
+### Example
+for number in range(1, 5):
+    print(number)
+else:
+    print("Loop completed normally")
+
+Output:
+1
+2
+3
+4
+Loop completed normally
+
+### What Happens When BREAK Is Used?
+for number in range(1, 5):
+    if number == 3:
+        break
+    print(number)
+else:
+    print("Loop completed normally")
+
+Output:
+1
+2
+# The `else` block does not execute because the loop was terminated by `break`.
+
+### SPARK Example — Searching for a Customer
+customer_ids = ["C101", "C102", "C103"]
+target = "C105"
+
+for customer_id in customer_ids:
+    if customer_id == target:
+        print("Customer Found")
+        break
+else:
+    print("Customer Not Found")
+
+╰┈➤ **SPARK Rule:** `else` on a loop is associated with normal completion, not with the `if` statement
+Also remember: `continue` does not terminate a loop. A loop can still reach its `else` block after continuing through its iterations.
